@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/sunset.webp" as="image">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
+  <script src="roam.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到内容</a>
@@ -17,17 +18,19 @@
     <div class="shell topbar-inner">
       <a class="brand" href="#" aria-label="拾月野人首页"><img src="assets/brand.webp" alt="拾月野人商标"></a>
       <nav aria-label="网站导航">
-        <a href="#play">体验产品</a><a href="#projects">项目经历</a><a href="#shop">小店</a><a href="#life">日常</a><a href="#about">关于我</a><a href="#guestbook">留言</a>
+        <a href="#play">体验产品</a><a href="#projects">项目经历</a><a href="#shop">小店</a><a href="#life">日常</a><a href="#about">关于我</a>
       </nav>
       <button class="sound-toggle" type="button" aria-label="播放背景音乐" aria-pressed="false">♫</button>
     </div>
   </header>
   <main id="main">
     <section class="hero">
-      <div class="shell hero-inner">
+      <div class="shell hero-inner"><div class="hero-copy">
         <h1>拾月野人<span>。</span></h1>
         <p>用 Codex 把大胆的想法做出来。<br>这里有我的作品，欢迎亲手试试。</p>
         <div class="actions"><a class="button primary" href="#play">体验产品 <span aria-hidden="true">↗</span></a><a class="button translucent" href="#projects">看项目经历</a></div>
+      </div>
+      <article class="record"><h3>日落唱片</h3><p>校园走廊的黄昏</p><button class="record-toggle" type="button" aria-pressed="false" aria-label="播放唱片"><span class="record-disc" aria-hidden="true"></span><span class="record-arm" aria-hidden="true"></span></button><div class="record-controls"><b id="record-state">播放唱片</b><span id="record-time" aria-hidden="true">0:00</span><input id="record-position" type="range" min="0" max="100" value="0" aria-label="唱片播放进度" disabled></div></article>
       </div>
     </section>
 
@@ -37,17 +40,17 @@
         <article class="card" id="cat">
           <div class="cover cat-cover"><img src="assets/cat-cover.webp" alt="橘猫和小灰鼠演示画面" width="960" height="540"></div>
           <div class="card-body"><h3>橘猫和小灰鼠</h3><p>移动鼠标，让猫和小灰鼠接力。还可以试试跳舞和打盹。</p>
-          <div class="card-actions"><button class="button dark" data-play="cat" type="button">打开网页体验</button><button class="text-button" data-comment="cat" type="button">留言</button></div></div>
+          <div class="card-actions"><button class="button dark" data-play="cat" type="button">打开网页体验</button></div></div>
         </article>
         <article class="card" id="liang">
           <div class="cover liang-cover"><img src="assets/liang-cover.webp" alt="梁祖产品封面" width="640" height="800"></div>
           <div class="card-body"><h3>梁祖</h3><p>把光标变成像素角色，试试出拳、变身和落印。</p>
-          <div class="card-actions"><button class="button dark" data-play="liang" type="button">打开网页体验</button><button class="text-button" data-comment="liang" type="button">留言</button></div></div>
+          <div class="card-actions"><button class="button dark" data-play="liang" type="button">打开网页体验</button></div></div>
         </article>
         <article class="card" id="campus">
           <div class="cover campus-cover"><img src="assets/campus-cover.webp" alt="碰爪校园演示首页" width="1100" height="760"></div>
           <div class="card-body"><h3>碰爪校园</h3><p>和团子一起探索校园，查看带回来的发现，逛逛兴趣小组。</p>
-          <div class="card-actions"><a class="button dark" href="campus/" target="_blank" rel="noopener">打开完整演示</a><button class="text-button" data-comment="campus" type="button">留言</button></div></div>
+          <div class="card-actions"><a class="button dark" href="campus/">前往登录入口</a></div></div>
         </article>
       </div>
     </section>
@@ -57,11 +60,11 @@
         <div class="section-head"><h2>项目经历</h2><p>从网页、桌面角色到硬件原型。</p></div>
         <div class="project-list">
           <article id="hackathon">
-            <div><time datetime="2026-12-18">2026.12.18</time><h3>大湾区黑客松</h3><p>从脑机接口的构想转向肌电信号，尝试用它控制手部机械外骨骼。</p><button class="text-button" data-comment="hackathon" type="button">给这段经历留言</button></div>
+            <div><time datetime="2026-12-18">2026.12.18</time><h3>大湾区黑客松</h3><p>从脑机接口的构想转向肌电信号，尝试用它控制手部机械外骨骼。</p></div>
             <video controls preload="none" playsinline poster="assets/hackathon.webp" aria-label="大湾区黑客松现场视频"><source src="assets/hackathon.mp4" type="video/mp4"></video>
           </article>
           <article id="first-site">
-            <div><time datetime="2026-08-20">2026.08.20</time><h3>用 AI 做的第一个网页</h3><p>「股海心镜」记录投资想法、交易与复盘。</p><button class="text-button" data-comment="first-site" type="button">给这段经历留言</button></div>
+            <div><time datetime="2026-08-20">2026.08.20</time><h3>用 AI 做的第一个网页</h3><p>「股海心镜」记录投资想法、交易与复盘。</p></div>
             <img src="assets/first-site.webp" alt="股海心镜的早期网页截图" loading="lazy" width="1000" height="550">
           </article>
         </div>
@@ -70,46 +73,52 @@
     </section>
 
     <section class="shell section" id="shop">
-      <div class="section-head"><h2>小店</h2><p>点击商品图片，在淘宝查看桌面版。</p></div>
+      <div class="section-head"><h2>小店</h2><p>在淘宝查看桌面版。</p></div>
       <div class="grid two">
-        <article class="card shop-card"><a class="cover cat-cover" href="https://item.taobao.com/item.htm?id=1105001490070" target="_blank" rel="noopener" aria-label="在淘宝查看橘猫和小灰鼠"><img src="assets/cat-cover.webp" alt="橘猫和小灰鼠商品图" loading="lazy"></a><div class="card-body"><h3>橘猫和小灰鼠</h3><strong>¥2.99</strong></div></article>
-        <article class="card shop-card"><a class="cover liang-cover" href="https://item.taobao.com/item.htm?id=1104130007543" target="_blank" rel="noopener" aria-label="在淘宝查看梁祖"><img src="assets/liang-cover.webp" alt="梁祖商品图" loading="lazy"></a><div class="card-body"><h3>梁祖</h3><strong>¥6.99</strong></div></article>
+        <article class="card shop-card"><a class="cover cat-cover" href="https://item.taobao.com/item.htm?id=1105001490070" target="_blank" rel="noopener" aria-label="在淘宝查看橘猫和小灰鼠"><span class="unavailable-cover">在淘宝查看商品</span></a><div class="card-body"><h3>橘猫和小灰鼠</h3><strong>¥2.99</strong></div></article>
+        <article class="card shop-card"><a class="cover liang-cover" href="https://item.taobao.com/item.htm?id=1104130007543" target="_blank" rel="noopener" aria-label="在淘宝查看梁祖"><span class="unavailable-cover">在淘宝查看商品</span></a><div class="card-body"><h3>梁祖</h3><strong>¥6.99</strong></div></article>
       </div>
-      <button class="text-button spaced" data-comment="shop" type="button">给小店留言</button>
+
     </section>
 
     <section class="band" id="life">
       <div class="shell section">
         <div class="section-head"><h2>日常</h2><p>打羽毛球、健身，带着相机四处走走。</p></div>
         <div class="life-grid">
-          <article class="record"><h3>日落唱片</h3><p>校园走廊的黄昏</p><button class="button translucent record-toggle" type="button" aria-pressed="false">播放唱片</button></article>
+
           <article class="life-card"><img src="assets/camera.webp" alt="带着相机的日常照片" width="160" height="160" loading="lazy"><div><h3>摄影</h3><p>拍下路过的光，也喜欢拍星空。</p></div></article>
-          <article class="life-card"><img src="assets/tangyuan-making.webp" alt="手工包汤圆的过程" width="160" height="160" loading="lazy"><div><h3>自己搓汤圆</h3><p>从和面到包馅，动手做一碗。</p><a class="text-button" href="assets/tangyuan.webp" target="_blank" rel="noopener">看成品</a></div></article>
+          <article class="life-card"><img src="assets/tangyuan-making.webp" alt="手工包汤圆的过程" width="160" height="160" loading="lazy"><div><h3>自己搓汤圆</h3><p>从和面到包馅，动手做一碗。</p><div class="life-photos"><a href="assets/tangyuan-session.webp" target="_blank" rel="noopener"><img src="assets/tangyuan-session.webp" alt="做汤圆时的记录" loading="lazy"></a><a href="assets/tangyuan.webp" target="_blank" rel="noopener"><img src="assets/tangyuan.webp" alt="手工汤圆成品" loading="lazy"></a></div></div></article>
         </div>
         <p class="life-notes">羽毛球跳杀 · 健身 · 带同学用 PS 调色 · 高三养的小鱼 · 卡丁车</p>
-        <button class="text-button" data-comment="life" type="button">给这一页留言</button>
+
       </div>
     </section>
 
     <section class="shell section about" id="about">
       <img class="portrait" src="assets/portrait.webp" alt="拾月野人的照片" loading="lazy" width="600" height="800">
       <div><h2>关于我</h2><p class="intro">Codex 版全能软硬件全栈开发者</p><p>广东工业大学 · 金融工程专业 · 大一</p><p>喜欢头脑风暴，敢于大胆想象，也是 AI 的坚定拥护者。对产品经理方向感兴趣。</p>
-      <ul class="contacts"><li><button class="text-button" id="copy-wechat" type="button">微信 syyr_2026</button><span id="copy-status" role="status"></span></li><li><a href="mailto:1727046979@qq.com">1727046979@qq.com</a></li><li>小红书 / B站 · 拾月野人（工作版）</li></ul>
-      <button class="text-button" data-comment="about" type="button">给我留言</button></div>
-    </section>
-
-    <section class="guestbook" id="guestbook">
-      <div class="shell section">
-        <div class="section-head"><img src="assets/avatar.webp" alt="" width="68" height="68" loading="lazy"><div><h2>留言板</h2><p>试完产品，留一句你想说的话。</p></div></div>
-        <button class="button primary" data-comment="guestbook" type="button">写留言</button>
-        <p id="message-status" role="status"></p><ol id="message-list" class="message-list"></ol>
-        <button id="admin-open" class="text-button" type="button" hidden>站主管理</button>
+      <ul class="contacts"><li><button class="text-button" id="copy-wechat" type="button">微信 syyr_2026</button><span id="copy-status" role="status"></span></li><li><a href="mailto:1727046979@qq.com">1727046979@qq.com</a></li><li>B站 · 拾月野人（工作版）</li></ul>
+      <div class="rednote-cards"><figure><img src="assets/rednote-work.webp" alt="拾月野人小红书工作版主页" loading="lazy"><figcaption>小红书 · 工作版</figcaption></figure><figure><img src="assets/rednote-life.webp" alt="拾月野人小红书日常版主页" loading="lazy"><figcaption>小红书 · 日常版</figcaption></figure></div>
       </div>
     </section>
+
   </main>
 
+  <button class="comment-fab" id="guestbook-open" type="button" aria-label="打开留言板" aria-haspopup="dialog">留言</button>
+  <dialog id="guestbook" class="guestbook">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2>留言板</h2><form method="dialog"><button class="close" aria-label="关闭留言板">×</button></form></div>
+      <button class="button primary" id="write-here" type="button">在当前位置留言</button>
+      <p id="message-status" role="status"></p><ol id="message-list" class="message-list"></ol>
+      <button id="admin-open" class="text-button" type="button" hidden>站主管理</button>
+    </div>
+  </dialog>
   <footer class="shell footer"><a href="#">拾月野人 ↑</a><a href="https://github.com/Emin2008cym">GitHub ↗</a></footer>
-  <audio id="record-audio" src="assets/dusk.mp3" preload="none" loop></audio>
+  <div class="roam-layer">
+    <button type="button" class="roam-character" data-character="cat" aria-label="操作橘猫和小灰鼠" title="点击触发技能，拖动移动"><img src="assets/sprites/cat-sit.webp" alt=""></button>
+    <button type="button" class="roam-character" data-character="liang" aria-label="操作梁祖" title="点击触发技能，拖动移动"><img src="assets/sprites/liang-Idle.webp" alt=""></button>
+  </div>
+  <audio id="record-audio" src="assets/dusk.mp3" preload="metadata" loop></audio>
 
   <dialog id="play-dialog">
     <div class="dialog-inner">

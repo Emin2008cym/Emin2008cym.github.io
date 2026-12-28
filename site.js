@@ -6,7 +6,8 @@ audio.volume = 0.34;
 function updateAudio() {
   audioButtons.forEach((button) => button.setAttribute('aria-pressed', String(!audio.paused)));
   $('.sound-toggle').setAttribute('aria-label', audio.paused ? '播放背景音乐' : '暂停背景音乐');
-  $('.record-toggle').textContent = audio.paused ? '播放唱片' : '暂停唱片';
+  $('.record-toggle').setAttribute('aria-label', audio.paused ? '播放唱片' : '暂停唱片');
+  $('#record-state').textContent = audio.paused ? '播放唱片' : '暂停唱片';
 }
 async function startAudio() {
   try {
@@ -23,6 +24,21 @@ for (const button of audioButtons) {
     else audio.pause();
   });
 }
+const recordPosition = $('#record-position');
+function updateRecordProgress() {
+  const time = Math.floor(audio.currentTime);
+  $('#record-time').textContent = Math.floor(time / 60) + ':' + String(time % 60).padStart(2, '0');
+  recordPosition.value = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+}
+audio.addEventListener('loadedmetadata', () => {
+  recordPosition.disabled = !Number.isFinite(audio.duration);
+  updateRecordProgress();
+});
+audio.addEventListener('timeupdate', updateRecordProgress);
+recordPosition.disabled = !Number.isFinite(audio.duration);
+recordPosition.addEventListener('input', () => {
+  if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(recordPosition.value) / 100;
+});
 void startAudio();
 
 $('#copy-wechat').addEventListener('click', async () => {
@@ -184,15 +200,32 @@ const api = configuredUrl || (local ? 'api/comments' : '');
 let topic = 'guestbook';
 let adminToken = '';
 
-for (const button of document.querySelectorAll('[data-comment]')) {
-  button.addEventListener('click', () => {
-    topic = button.dataset.comment;
-    $('#comment-context').textContent = '留言位置：' + topics[topic];
-    $('#comment-status').textContent = api ? '' : '线上留言服务准备中。';
-    form.querySelector('button').disabled = !api;
-    commentDialog.showModal();
+const guestbook = $('#guestbook');
+$('#guestbook-open').addEventListener('click', () => {
+  const activeSections = [...document.querySelectorAll('main [id]')].filter(({ id }) =>
+    Object.hasOwn(topics, id) && id !== 'guestbook');
+  const readingLine = Math.max(110, innerHeight * .38);
+  const visible = activeSections.filter((section) => {
+    const bounds = section.getBoundingClientRect();
+    return bounds.bottom > 100 && bounds.top < innerHeight;
   });
-}
+  visible.sort((left, right) => {
+    const distance = (section) => {
+      const bounds = section.getBoundingClientRect();
+      return Math.max(bounds.top - readingLine, readingLine - bounds.bottom, 0);
+    };
+    return distance(left) - distance(right);
+  });
+  topic = visible[0]?.id || 'guestbook';
+  $('#write-here').textContent = '留言 · ' + topics[topic];
+  guestbook.showModal();
+});
+$('#write-here').addEventListener('click', () => {
+  $('#comment-context').textContent = '留言位置：' + topics[topic];
+  $('#comment-status').textContent = api ? '' : '线上留言服务准备中。';
+  form.querySelector('button').disabled = !api;
+  commentDialog.showModal();
+});
 
 async function requestComments(options = {}, id = '') {
   const result = await fetch(api + id, options);
@@ -208,7 +241,8 @@ async function renderMessages() {
       const user = document.createElement('strong');
       user.textContent = row.name;
       const link = document.createElement('a');
-      link.href = '#' + row.topic;
+      link.href = row.topic === 'guestbook' ? '#main' : '#' + row.topic;
+      link.addEventListener('click', () => guestbook.close());
       link.textContent = topics[row.topic];
       const body = document.createElement('p');
       body.textContent = row.body;
@@ -254,7 +288,7 @@ form.addEventListener('submit', async (event) => {
     form.reset();
     commentDialog.close();
     await renderMessages();
-    document.querySelector('#guestbook').scrollIntoView();
+
   } catch (error) {
     $('#comment-status').textContent = error.message;
   } finally {

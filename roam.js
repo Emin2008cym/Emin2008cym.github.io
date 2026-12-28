@@ -38,7 +38,7 @@ const modeDialog = document.querySelector('#cursor-mode-dialog');
 const modeButton = document.querySelector('#cursor-mode-open');
 const hotspot = document.querySelector('#cursor-hotspot');
 const interactive = 'a, button, input, textarea, select, label, video, audio, summary, [contenteditable], [role="button"], [tabindex]';
-const modeNames = { liang: '梁祖模式', cat: '橘猫模式', default: '光标模式' };
+const modeNames = { liang: '梁祖模式', cat: '橘猫模式', default: '网页角色' };
 const savedChoiceKey = 'shiyue-cursor-mode';
 let chosenMode = '';
 let trackedPointer = null;
@@ -58,7 +58,6 @@ function syncMode() {
   for (const choice of modeDialog.querySelectorAll('.cursor-choice')) {
     choice.setAttribute('aria-pressed', String(choice.dataset.cursorMode === chosenMode));
   }
-  if (desktopPointer.matches && !chosenMode && !document.querySelector('dialog[open]')) modeDialog.showModal();
   if (!desktopPointer.matches && modeDialog.open) modeDialog.close();
 }
 

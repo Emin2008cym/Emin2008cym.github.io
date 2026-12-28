@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="拾月野人的个人站。来试试我做的光标和校园社群，看看项目经历与日常。">
   <meta name="theme-color" content="#11291f">
+  <meta name="cloud-play-url" content="">
   <title>拾月野人</title>
   <link rel="icon" href="assets/brand.webp">
   <link rel="preload" href="assets/sunset.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=kinetic">
-  <script src="site.js?v=kinetic" defer></script>
-  <script src="roam.js?v=kinetic" defer></script>
+  <link rel="stylesheet" href="site.css?v=scenes-1">
+  <script src="site.js?v=scenes-1" defer></script>
+  <script src="roam.js?v=scenes-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到内容</a>
@@ -18,10 +19,10 @@
     <div class="shell topbar-inner">
       <a class="brand" href="#" aria-label="拾月野人首页"><img src="assets/brand.webp" alt="拾月野人商标"></a>
       <nav aria-label="网站导航">
-        <a href="#play">体验产品</a><a href="#projects">项目经历</a><a href="#shop">小店</a><a href="#life">日常</a><a href="#about">关于我</a>
+        <a href="#play">体验产品</a><a href="#projects">项目与日常</a><a href="#shop">小店</a><a href="#about">关于我</a>
       </nav>
       <div class="topbar-controls">
-        <button class="cursor-mode-toggle" id="cursor-mode-open" type="button" aria-haspopup="dialog" hidden>光标模式</button>
+        <button class="cursor-mode-toggle" id="cursor-mode-open" type="button" aria-haspopup="dialog" hidden>网页角色</button>
         <button class="sound-toggle" type="button" aria-label="播放背景音乐" aria-pressed="false">♫</button>
       </div>
     </div>
@@ -32,7 +33,7 @@
         <div class="hero-profile"><img src="assets/portrait.webp" width="48" height="48" alt=""><span>广东工业大学 · 金融工程 · 大一</span></div>
         <h1>拾月野人<span>。</span></h1>
 
-        <div class="actions"><a class="button primary" href="#play">体验产品 <span aria-hidden="true">↗</span></a><a class="button translucent" href="#projects">项目经历</a></div>
+        <div class="actions"><a class="button primary" href="#play">体验产品 <span aria-hidden="true">↗</span></a><a class="button translucent" href="#projects">项目与日常</a></div>
       </div>
       <article class="record" aria-label="日落唱片播放器">
         <h3>日落唱片</h3>
@@ -51,12 +52,12 @@
         <article class="card" id="cat">
           <div class="cover cat-cover"><img src="assets/gallery/shop-cat.webp" alt="橘猫和小灰鼠产品封面" width="160" height="160"></div>
           <div class="card-body"><h3>橘猫和小灰鼠</h3>
-          <div class="card-actions"><button class="button dark" data-play="cat" type="button">打开网页体验</button></div></div>
+          <div class="card-actions"><span class="cloud-play-status" data-cloud-play="cat">原版云试玩暂未开放</span></div></div>
         </article>
         <article class="card" id="liang">
           <div class="cover liang-cover"><img src="assets/gallery/shop-liang.webp" alt="梁祖产品封面" width="160" height="160"></div>
           <div class="card-body"><h3>梁祖</h3>
-          <div class="card-actions"><button class="button dark" data-play="liang" type="button">打开网页体验</button></div></div>
+          <div class="card-actions"><span class="cloud-play-status" data-cloud-play="liang">原版云试玩暂未开放</span></div></div>
         </article>
         <article class="card" id="campus">
           <div class="cover campus-cover"><img src="assets/campus-cover.webp" alt="碰爪校园演示首页" width="1100" height="760"></div>
@@ -66,22 +67,140 @@
       </div>
     </section>
 
-    <section class="band" id="projects">
-      <div class="shell section">
-        <div class="section-head"><h2>项目经历</h2></div>
-        <div class="project-list">
-          <article id="hackathon">
-            <div><time datetime="2026-12-18">2026.12.18</time><h3>大湾区黑客松</h3><span class="project-label">肌电信号 · 手部机械外骨骼</span></div>
-            <video controls preload="none" playsinline poster="assets/hackathon.webp" aria-label="大湾区黑客松现场视频"><source src="assets/hackathon.mp4" type="video/mp4"></video>
-            <div class="photo-grid"><a class="photo" href="assets/gallery/hackathon-exoskeleton.webp"><img src="assets/gallery/hackathon-exoskeleton.webp" alt="手部机械外骨骼合影" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-wall.webp"><img src="assets/gallery/hackathon-wall.webp" alt="黑客松现场展墙" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-desk.webp"><img src="assets/gallery/hackathon-desk.webp" alt="黑客松工作台" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-build.webp"><img src="assets/gallery/hackathon-build.webp" alt="现场制作外骨骼" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-stage.webp"><img src="assets/gallery/hackathon-stage.webp" alt="大湾区黑客松现场" width="160" height="160" loading="lazy"></a></div>
+    <section class="shell section stories" id="projects">
+      <div class="section-head"><h2>项目与日常</h2></div>
+      <nav class="scene-nav" aria-label="项目与日常分区">
+        <a href="#technology">科技</a>
+        <a href="#life">生活</a>
+        <a href="#sports">运动</a>
+        <a href="#entertainment">娱乐</a>
+      </nav>
+
+      <section class="scene-group" id="technology" aria-labelledby="technology-title">
+        <h3 id="technology-title">科技</h3>
+        <div class="scene-grid">
+          <article class="scene scene-hackathon scene-wide" id="hackathon">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/hackathon.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <time datetime="2026-12-18">2026.12.18</time>
+                <h4>大湾区黑客松</h4><span class="scene-detail">肌电信号 · 手部机械外骨骼</span>
+              </div>
+            </div>
+            <div class="scene-media">
+              <video controls preload="none" playsinline poster="assets/hackathon.webp" aria-label="大湾区黑客松现场视频"><source src="assets/hackathon.mp4" type="video/mp4"></video>
+              <div class="photo-grid"><a class="photo" href="assets/gallery/hackathon-exoskeleton.webp"><img src="assets/gallery/hackathon-exoskeleton.webp" alt="手部机械外骨骼合影" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-wall.webp"><img src="assets/gallery/hackathon-wall.webp" alt="黑客松现场展墙" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-desk.webp"><img src="assets/gallery/hackathon-desk.webp" alt="黑客松工作台" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-build.webp"><img src="assets/gallery/hackathon-build.webp" alt="现场制作外骨骼" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/hackathon-stage.webp"><img src="assets/gallery/hackathon-stage.webp" alt="大湾区黑客松现场" width="160" height="160" loading="lazy"></a></div>
+            </div>
           </article>
-          <article id="first-site">
-            <div><time datetime="2026-08-20">2026.08.20</time><h3>股海心镜</h3><span class="project-label">第一个 AI 网页</span></div>
-            <div class="first-site-photo"><a class="photo" href="assets/first-site.webp"><img src="assets/gallery/first-website.webp" alt="股海心镜的早期网页截图" width="160" height="160" loading="lazy"></a></div>
+          <article class="scene scene-first-site" id="first-site">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/first-site.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <time datetime="2026-08-20">2026.08.20</time>
+                <h4>股海心镜</h4><span class="scene-detail">第一个 AI 网页</span>
+              </div>
+            </div>
+            <div class="scene-media">
+              <a class="photo" href="assets/first-site.webp"><img src="assets/gallery/first-website.webp" alt="股海心镜的早期网页截图" width="160" height="160" loading="lazy"></a>
+            </div>
+          </article>
+          <article class="scene scene-ps-color" id="ps-color">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/ps-color.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>PS 调色</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/ps-class.webp"><img src="assets/gallery/ps-class.webp" alt="讲解 PS 调色" width="160" height="160" loading="lazy"></a></div>
+            </div>
           </article>
         </div>
-        <ul class="project-links"><li><a href="#cat">橘猫和小灰鼠 ↗</a></li><li><a href="#liang">梁祖 ↗</a></li><li><a href="#campus">碰爪校园 ↗</a></li></ul>
-      </div>
+      </section>
+
+      <section class="scene-group" id="life" aria-labelledby="life-title">
+        <h3 id="life-title">生活</h3>
+        <div class="scene-grid">
+          <article class="scene scene-fish" id="fish">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/fish.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>高三养的小鱼</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/fish.webp"><img src="assets/gallery/fish.webp" alt="水草缸和小鱼" width="160" height="160" loading="lazy"></a></div>
+            </div>
+          </article>
+          <article class="scene scene-tangyuan" id="tangyuan">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/tangyuan.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>手搓汤圆</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/tangyuan-session.webp"><img src="assets/gallery/tangyuan-session.webp" alt="汤圆制作现场" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/tangyuan-making.webp"><img src="assets/gallery/tangyuan-making.webp" alt="包汤圆" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/tangyuan-filling.webp"><img src="assets/gallery/tangyuan-filling.webp" alt="带馅的汤圆" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/tangyuan-finished.webp"><img src="assets/gallery/tangyuan-finished.webp" alt="汤圆成品" width="160" height="160" loading="lazy"></a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene-group" id="sports" aria-labelledby="sports-title">
+        <h3 id="sports-title">运动</h3>
+        <div class="scene-grid">
+          <article class="scene scene-badminton" id="badminton">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/badminton.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>羽毛球</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/badminton-jump.webp"><img src="assets/gallery/badminton-jump.webp" alt="羽毛球跳杀" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/badminton-court.webp"><img src="assets/gallery/badminton-court.webp" alt="羽毛球比赛" width="160" height="160" loading="lazy"></a></div>
+            </div>
+          </article>
+          <article class="scene scene-fitness" id="fitness">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/fitness.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>健身</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/gym.webp"><img src="assets/gallery/gym.webp" alt="健身训练" width="160" height="160" loading="lazy"></a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene-group" id="entertainment" aria-labelledby="entertainment-title">
+        <h3 id="entertainment-title">娱乐</h3>
+        <div class="scene-grid">
+          <article class="scene scene-photography" id="photography">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/photography.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>摄影</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/camera-portrait.webp"><img src="assets/gallery/camera-portrait.webp" alt="携带相机" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/camera-gear.webp"><img src="assets/gallery/camera-gear.webp" alt="相机和闪光灯" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/night-photo.webp"><img src="assets/gallery/night-photo.webp" alt="夜间摄影" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/photo-prints.webp"><img src="assets/gallery/photo-prints.webp" alt="星空摄影作品与证书" width="160" height="160" loading="lazy"></a></div>
+            </div>
+          </article>
+          <article class="scene scene-karting" id="karting">
+            <div class="scene-cover">
+              <img class="scene-art" src="assets/scenes/karting.webp" alt="" width="1200" height="520" loading="lazy">
+              <div class="scene-heading">
+                <h4>卡丁车</h4>
+              </div>
+            </div>
+            <div class="scene-media">
+              <div class="photo-grid"><a class="photo" href="assets/gallery/kart.webp"><img src="assets/gallery/kart.webp" alt="卡丁车画面" width="160" height="160" loading="lazy"></a></div>
+            </div>
+          </article>
+        </div>
+      </section>
     </section>
 
     <section class="shell section" id="shop">
@@ -91,21 +210,6 @@
         <article class="card shop-card"><a class="cover liang-cover" href="https://item.taobao.com/item.htm?id=1104130007543" target="_blank" rel="noopener" aria-label="在淘宝查看梁祖"><img src="assets/gallery/shop-liang.webp" alt="梁祖商品封面" width="160" height="160" loading="lazy"></a><div class="card-body"><h3>梁祖</h3><strong>¥6.99</strong></div></article>
       </div>
 
-    </section>
-
-    <section class="band" id="life">
-      <div class="shell section">
-        <div class="section-head"><h2>日常</h2></div>
-        <div class="album-grid">
-          <article class="album"><h3>羽毛球</h3><div class="photo-grid"><a class="photo" href="assets/gallery/badminton-jump.webp"><img src="assets/gallery/badminton-jump.webp" alt="羽毛球跳杀" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/badminton-court.webp"><img src="assets/gallery/badminton-court.webp" alt="羽毛球比赛" width="160" height="160" loading="lazy"></a></div></article>
-          <article class="album"><h3>健身</h3><div class="photo-grid"><a class="photo" href="assets/gallery/gym.webp"><img src="assets/gallery/gym.webp" alt="健身训练" width="160" height="160" loading="lazy"></a></div></article>
-          <article class="album"><h3>PS 调色</h3><div class="photo-grid"><a class="photo" href="assets/gallery/ps-class.webp"><img src="assets/gallery/ps-class.webp" alt="讲解 PS 调色" width="160" height="160" loading="lazy"></a></div></article>
-          <article class="album"><h3>摄影</h3><div class="photo-grid"><a class="photo" href="assets/gallery/camera-portrait.webp"><img src="assets/gallery/camera-portrait.webp" alt="携带相机" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/camera-gear.webp"><img src="assets/gallery/camera-gear.webp" alt="相机和闪光灯" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/night-photo.webp"><img src="assets/gallery/night-photo.webp" alt="夜间摄影" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/photo-prints.webp"><img src="assets/gallery/photo-prints.webp" alt="星空摄影作品与证书" width="160" height="160" loading="lazy"></a></div></article>
-          <article class="album"><h3>高三养的小鱼</h3><div class="photo-grid"><a class="photo" href="assets/gallery/fish.webp"><img src="assets/gallery/fish.webp" alt="水草缸和小鱼" width="160" height="160" loading="lazy"></a></div></article>
-          <article class="album"><h3>卡丁车</h3><div class="photo-grid"><a class="photo" href="assets/gallery/kart.webp"><img src="assets/gallery/kart.webp" alt="卡丁车画面" width="160" height="160" loading="lazy"></a></div></article>
-          <article class="album"><h3>手搓汤圆</h3><div class="photo-grid"><a class="photo" href="assets/gallery/tangyuan-session.webp"><img src="assets/gallery/tangyuan-session.webp" alt="汤圆制作现场" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/tangyuan-making.webp"><img src="assets/gallery/tangyuan-making.webp" alt="包汤圆" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/tangyuan-filling.webp"><img src="assets/gallery/tangyuan-filling.webp" alt="带馅的汤圆" width="160" height="160" loading="lazy"></a><a class="photo" href="assets/gallery/tangyuan-finished.webp"><img src="assets/gallery/tangyuan-finished.webp" alt="汤圆成品" width="160" height="160" loading="lazy"></a></div></article>
-        </div>
-      </div>
     </section>
 
     <section class="shell section about" id="about">
@@ -141,25 +245,13 @@
   </dialog>
   <dialog id="cursor-mode-dialog" aria-labelledby="cursor-mode-title">
     <div class="dialog-inner">
-      <div class="dialog-heading"><h2 id="cursor-mode-title">选一个光标模式</h2><form method="dialog"><button class="close" aria-label="关闭光标选择">×</button></form></div>
+      <div class="dialog-heading"><h2 id="cursor-mode-title">网页角色</h2><form method="dialog"><button class="close" aria-label="关闭光标选择">×</button></form></div>
 
       <div class="cursor-options">
         <button class="cursor-choice" type="button" data-cursor-mode="liang" aria-pressed="false"><img src="assets/sprites/liang-Idle.webp" alt=""><span>梁祖模式</span></button>
         <button class="cursor-choice" type="button" data-cursor-mode="cat" aria-pressed="false"><img src="assets/sprites/cat-sit.webp" alt=""><span>橘猫模式</span></button>
       </div>
       <button class="text-button" type="button" data-cursor-mode="default">使用普通鼠标</button>
-    </div>
-  </dialog>
-  <dialog id="play-dialog">
-    <div class="dialog-inner">
-      <div class="dialog-heading"><h2 id="play-title"></h2><form method="dialog"><button class="close" aria-label="关闭体验">×</button></form></div>
-
-      <div id="stage" class="stage" tabindex="0" aria-label="试玩桌面">
-        <span class="stage-icon">月光</span><span class="stage-icon">校园</span><span class="stage-icon">照片</span>
-        <img id="actor" alt=""><img id="partner" alt="" hidden><span id="seal" hidden>拾月</span>
-      </div>
-      <div class="actions" id="move-buttons"></div>
-      <p id="move-status" role="status"></p>
     </div>
   </dialog>
   <dialog id="comment-dialog">

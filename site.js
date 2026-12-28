@@ -50,143 +50,56 @@ $('#copy-wechat').addEventListener('click', async () => {
   }
 });
 
-const playground = $('#play-dialog');
-const stage = $('#stage');
-const actor = $('#actor');
-const partner = $('#partner');
-const seal = $('#seal');
-const sprite = (name) => 'assets/sprites/' + name + '.webp';
-const modes = {
-  cat: {
-    name: '橘猫和小灰鼠',
-    idle: 'cat-sit',
-    moves: [['接力', 'swap'], ['跳舞', 'dance'], ['打盹', 'sleep']]
-  },
-  liang: {
-    name: '梁祖',
-    idle: 'liang-Idle',
-    moves: [['出拳', 'punch'], ['飞踢', 'kick'], ['变身', 'transform'], ['盖章', 'stamp']]
+const cloudPlayEndpoint = $('meta[name="cloud-play-url"]')?.content;
+if (cloudPlayEndpoint) {
+  let launch;
+  try {
+    launch = new URL(cloudPlayEndpoint);
+  } catch {
+    // Keep the offline status if the endpoint is invalid.
   }
-};
-let mode;
-let position = { x: 0, y: 0 };
-let usingMouse = false;
-let animationId;
-let returnId;
+  if (launch?.protocol === 'https:' && !launch.username && !launch.password) {
+    for (const status of document.querySelectorAll('[data-cloud-play]')) {
+      launch.searchParams.set('app', status.dataset.cloudPlay);
+      const entry = document.createElement('a');
+      entry.className = 'button dark';
+      entry.href = launch.href;
+      entry.textContent = '启动 Windows 原版';
+      status.replaceWith(entry);
+    }
+  }
+}
 
-function stopAnimation() {
-  clearTimeout(returnId);
-  clearInterval(animationId);
-}
-function setActor(name) {
-  actor.src = sprite(name);
-}
-function place(element, x, y) {
-  element.style.left = x + 'px';
-  element.style.top = y + 'px';
-}
-function moveActor(x, y) {
-  position = { x: Math.min(stage.clientWidth - 20, Math.max(20, x)), y: Math.min(stage.clientHeight - 18, Math.max(20, y)) };
-  place(actor, position.x, position.y);
-  if (mode === 'cat') {
-    place(partner, position.x - 38, position.y + 12);
-    if (animationId === undefined) setActor(usingMouse ? 'cat-mouse_reach' : 'cat-trot');
+const sceneNav = $('.scene-nav');
+const sceneGroups = [...document.querySelectorAll('.scene-group')].reverse();
+let sceneNavUpdatePending = false;
+function updateSceneNav() {
+  sceneNavUpdatePending = false;
+  const lastGroup = sceneGroups[0];
+  const guide = sceneNav.getBoundingClientRect().bottom + 40;
+  const current = lastGroup.getBoundingClientRect().bottom > guide
+    ? sceneGroups.find((group) => group.getBoundingClientRect().top <= guide)
+    : null;
+  for (const link of sceneNav.querySelectorAll('a')) {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
 }
-function act(action) {
-  stopAnimation();
-  animationId = undefined;
-  seal.hidden = true;
-  const status = $('#move-status');
-  if (action === 'swap') {
-    usingMouse = !usingMouse;
-    setActor(usingMouse ? 'cat-mouse_reach' : 'cat-sit');
-    partner.src = sprite(usingMouse ? 'cat-trot' : 'cat-mouse_reach');
-    partner.hidden = false;
-    place(partner, position.x - 38, position.y + 12);
-    status.textContent = usingMouse ? '小灰鼠接班了。' : '橘猫接班了。';
-    return;
-  }
-  if (action === 'dance') {
-    const frames = ['cat-d_ballet0', 'cat-d_ballet4', 'cat-d_ballet8', 'cat-d_ballet4'];
-    let frame = 0;
-    setActor(frames[0]);
-    animationId = setInterval(() => setActor(frames[++frame % frames.length]), 150);
-    status.textContent = '橘猫跳了一小段舞。';
-  } else if (action === 'stamp') {
-    place(seal, position.x + 15, position.y + 14);
-    seal.hidden = false;
-    status.textContent = '御印已落下。';
-  } else {
-    const moves = {
-      sleep: ['cat-sleep', '橘猫打了个盹。'],
-      punch: ['liang-Punch', '梁祖出拳。'],
-      kick: ['liang-Kick', '梁祖飞踢。'],
-      transform: ['liang-Emperor', '梁祖变身为帝王形态。']
-    };
-    setActor(moves[action][0]);
-    status.textContent = moves[action][1];
-  }
-  returnId = setTimeout(() => {
-    stopAnimation();
-    animationId = undefined;
-    setActor(mode === 'cat' && usingMouse ? 'cat-mouse_reach' : modes[mode].idle);
-  }, action === 'dance' ? 3000 : action === 'sleep' ? 4200 : action === 'transform' ? 1800 : 680);
+function scheduleSceneNav() {
+  if (sceneNavUpdatePending) return;
+  sceneNavUpdatePending = true;
+  requestAnimationFrame(updateSceneNav);
 }
-for (const trigger of document.querySelectorAll('[data-play]')) {
-  trigger.addEventListener('click', () => {
-    mode = trigger.dataset.play;
-    const game = modes[mode];
-    usingMouse = false;
-    partner.hidden = true;
-    seal.hidden = true;
-    $('#play-title').textContent = game.name;
-    $('#move-status').textContent = '';
-    setActor(game.idle);
-    $('#move-buttons').replaceChildren(...game.moves.map(([label, action]) => {
-      const button = document.createElement('button');
-      button.className = 'button dark';
-      button.type = 'button';
-      button.textContent = label;
-      button.addEventListener('click', () => act(action));
-      return button;
-    }));
-    playground.showModal();
-    position = { x: stage.clientWidth / 2, y: stage.clientHeight * .62 };
-    place(actor, position.x, position.y);
-  });
-}
-playground.addEventListener('close', () => {
-  stopAnimation();
-  animationId = undefined;
-});
-stage.addEventListener('pointermove', (event) => {
-  if (event.pointerType === 'touch' && !event.buttons) return;
-  const bounds = stage.getBoundingClientRect();
-  moveActor(event.clientX - bounds.left, event.clientY - bounds.top);
-});
-stage.addEventListener('click', (event) => {
-  if (event.detail) {
-    const bounds = stage.getBoundingClientRect();
-    moveActor(event.clientX - bounds.left, event.clientY - bounds.top);
-  }
-  act(mode === 'cat' ? 'swap' : 'punch');
-});
-stage.addEventListener('keydown', (event) => {
-  const directions = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] };
-  if (event.key in directions) {
-    event.preventDefault();
-    const [dx, dy] = directions[event.key];
-    moveActor(position.x + dx, position.y + dy);
-  } else if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    act(mode === 'cat' ? 'swap' : 'punch');
-  }
-});
+window.addEventListener('scroll', scheduleSceneNav, { passive: true });
+window.addEventListener('resize', scheduleSceneNav);
+window.addEventListener('pageshow', scheduleSceneNav);
+updateSceneNav();
 
 const topics = {
   cat: '橘猫和小灰鼠', liang: '梁祖', campus: '碰爪校园', hackathon: '大湾区黑客松',
-  'first-site': '第一个网页', shop: '小店', life: '日常', about: '关于我', guestbook: '留言板'
+  'first-site': '第一个网页', shop: '小店', life: '生活', about: '关于我', guestbook: '留言板',
+  technology: '科技', sports: '运动', entertainment: '娱乐', 'ps-color': 'PS 调色', fish: '高三养的小鱼',
+  tangyuan: '手搓汤圆', badminton: '羽毛球', fitness: '健身', photography: '摄影', karting: '卡丁车'
 };
 const form = $('#comment-form');
 const commentDialog = $('#comment-dialog');
@@ -211,7 +124,7 @@ $('#guestbook-open').addEventListener('click', () => {
       const bounds = section.getBoundingClientRect();
       return Math.max(bounds.top - readingLine, readingLine - bounds.bottom, 0);
     };
-    return distance(left) - distance(right);
+    return distance(left) - distance(right) || (left.contains(right) ? 1 : right.contains(left) ? -1 : 0);
   });
   topic = visible[0]?.id || 'guestbook';
   $('#write-here').textContent = '留言 · ' + topics[topic];

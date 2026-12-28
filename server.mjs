@@ -24,7 +24,8 @@ const insert = db.prepare('INSERT INTO comments (topic, name, body, created_at) 
 const remove = db.prepare('DELETE FROM comments WHERE id = ?');
 const adminSecret = process.env.GUESTBOOK_ADMIN_SECRET || '';
 const publicOrigin = process.env.GUESTBOOK_ORIGIN || '';
-const topics = new Set(['cat', 'liang', 'campus', 'hackathon', 'first-site', 'shop', 'life', 'about', 'guestbook']);
+const topics = new Set(['cat', 'liang', 'campus', 'hackathon', 'first-site', 'shop', 'life', 'about', 'guestbook',
+  'technology', 'sports', 'entertainment', 'ps-color', 'fish', 'tangyuan', 'badminton', 'fitness', 'photography', 'karting']);
 const cooldowns = new Map();
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -102,7 +103,7 @@ function serveFile(request, response, pathname) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return reply(response, 405, { error: 'method' });
   if (pathname === '/') pathname = '/index.html';
   if (pathname === '/campus' || pathname === '/campus/') pathname = '/campus/index.html';
-  if (!/^\/(?:index\.html|site\.(?:js|css)|roam\.js|campus\/index\.html|assets\/(?:(?:sprites|gallery)\/)?[\w.-]+)$/.test(pathname)) {
+  if (!/^\/(?:index\.html|site\.(?:js|css)|roam\.js|campus\/index\.html|assets\/(?:(?:sprites|gallery|scenes)\/)?[\w.-]+)$/.test(pathname)) {
     return reply(response, 404, { error: 'file' });
   }
   const file = resolve(root, '.' + pathname);

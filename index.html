@@ -8,7 +8,7 @@
   <title>拾月野人</title>
   <link rel="icon" href="assets/brand.webp">
   <link rel="preload" href="assets/sunset.webp" as="image">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=desktop">
   <script src="site.js" defer></script>
   <script src="roam.js" defer></script>
 </head>
@@ -26,11 +26,19 @@
   <main id="main">
     <section class="hero">
       <div class="shell hero-inner"><div class="hero-copy">
+        <div class="hero-profile"><img src="assets/portrait.webp" width="48" height="48" alt=""><span>广东工业大学 · 金融工程</span></div>
         <h1>拾月野人<span>。</span></h1>
         <p>用 Codex 把大胆的想法做出来。<br>这里有我的作品，欢迎亲手试试。</p>
         <div class="actions"><a class="button primary" href="#play">体验产品 <span aria-hidden="true">↗</span></a><a class="button translucent" href="#projects">看项目经历</a></div>
       </div>
-      <article class="record"><h3>日落唱片</h3><p>校园走廊的黄昏</p><button class="record-toggle" type="button" aria-pressed="false" aria-label="播放唱片"><span class="record-disc" aria-hidden="true"></span><span class="record-arm" aria-hidden="true"></span></button><div class="record-controls"><b id="record-state">播放唱片</b><span id="record-time" aria-hidden="true">0:00</span><input id="record-position" type="range" min="0" max="100" value="0" aria-label="唱片播放进度" disabled></div></article>
+      <article class="record" aria-label="日落唱片播放器">
+        <h3>日落唱片</h3>
+        <p>校园走廊的黄昏</p>
+        <button class="record-toggle" type="button" aria-pressed="false" aria-label="播放唱片">
+          <span class="record-disc" aria-hidden="true"></span><span class="record-arm" aria-hidden="true"></span>
+        </button>
+        <div class="record-controls"><b id="record-state">播放唱片</b><span id="record-time" aria-hidden="true">0:00</span><input id="record-position" type="range" min="0" max="100" value="0" aria-label="唱片播放进度" disabled></div>
+      </article>
       </div>
     </section>
 

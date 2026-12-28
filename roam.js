@@ -222,7 +222,7 @@ function roam(button, index) {
   }
 
   function step(time) {
-    const dt = Math.min((time - previousTime) / 1000, .05);
+    const dt = Math.max(0, Math.min((time - previousTime) / 1000, .05));
     previousTime = time;
     const modalOpen = Boolean(document.querySelector('dialog[open]'));
     const player = desktopPointer.matches && chosenMode === button.dataset.character;
@@ -249,9 +249,10 @@ function roam(button, index) {
       button.classList.remove('has-seal');
     }
     if (skill) {
-      const progress = Math.min(1, (time - skillStart) / skill.duration);
+      const elapsed = Math.max(0, time - skillStart);
+      const progress = Math.min(1, elapsed / skill.duration);
       const frame = reduceMotion.matches ? 0 : skill.jump ? Math.min(skill.frames.length - 1, Math.floor(progress * skill.frames.length)) :
-        Math.floor((time - skillStart) / 145) % skill.frames.length;
+        Math.floor(elapsed / 145) % skill.frames.length;
       lift = !reduceMotion.matches && skill.jump ? Math.sin(Math.PI * progress) * skill.jump : 0;
       lean = 0;
       paint(skill.frames[frame]);

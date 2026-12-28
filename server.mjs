@@ -102,7 +102,7 @@ function serveFile(request, response, pathname) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return reply(response, 405, { error: 'method' });
   if (pathname === '/') pathname = '/index.html';
   if (pathname === '/campus' || pathname === '/campus/') pathname = '/campus/index.html';
-  if (!/^\/(?:index\.html|site\.(?:js|css)|roam\.js|campus\/index\.html|assets\/(?:sprites\/)?[\w.-]+)$/.test(pathname)) {
+  if (!/^\/(?:index\.html|site\.(?:js|css)|roam\.js|campus\/index\.html|assets\/(?:(?:sprites|gallery)\/)?[\w.-]+)$/.test(pathname)) {
     return reply(response, 404, { error: 'file' });
   }
   const file = resolve(root, '.' + pathname);

@@ -205,3 +205,56 @@ dialog::backdrop{background:#10231ccc}
   .project-list article>:is(video,img){grid-row:1}
   .about{grid-template-columns:minmax(238px,.45fr) minmax(0,1fr)}
 }
+
+.topbar-controls{display:flex;align-items:center;gap:.55rem}
+.cursor-mode-toggle{border:1px solid var(--line);border-radius:999px;padding:.5rem .85rem;background:var(--paper);color:var(--ink);font-size:.82rem;font-weight:700}
+.cursor-options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.95rem 0}
+.cursor-choice{display:grid;justify-items:center;gap:.4rem;border:1px solid var(--line);border-radius:.65rem;padding:.8rem .45rem;background:#f0eee2;color:var(--ink);font-weight:750}
+.cursor-choice:hover,.cursor-choice[aria-pressed=true]{background:#f9e4ad;border-color:#9a6322}
+.cursor-choice img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated}
+.roam-character.is-pointer{pointer-events:none}
+#cursor-hotspot{position:absolute;top:0;left:0;z-index:2;width:8px;height:8px;border:1px solid #142920;border-radius:50%;background:#ffda82;box-shadow:0 0 0 1px #fff9e7;pointer-events:none}
+body.character-pointer,body.character-pointer main{cursor:none}
+@media(max-width:620px){.topbar-controls{order:1;margin-left:auto}.topbar-controls .sound-toggle{margin-left:0}}
+
+body{background:
+  radial-gradient(ellipse at 10% 35%,#e4ecd780,transparent 40%),
+  radial-gradient(ellipse at 92% 58%,#f3dab17a,transparent 42%),
+  linear-gradient(160deg,#f6f1e6,#eee9da 56%,#e5e8dc)}
+.topbar{background:#f4f0e5;background-image:linear-gradient(100deg,#f5f1e5f7,#e7eadcf3 62%,#f6e5cef2)}
+.hero{background-image:linear-gradient(100deg,#10251cf0,#142a1c82 34%,#372b2252 68%,#583b2a20),linear-gradient(0deg,#142a1b99,transparent 65%),url(assets/sunset.webp)}
+.hero-copy>.actions{margin-top:1.5rem}
+.primary{background:linear-gradient(140deg,#ffe0a2,#f4b94f)}
+.dark,.comment-fab{background:linear-gradient(145deg,#315644,#10291e 75%)}
+.card{background:linear-gradient(155deg,#fffdf5,#f5f5e9)}
+.band{background:linear-gradient(130deg,#dce8db,#f1e9d7 87%)}
+.project-label{display:block;margin-top:.35rem;font-size:.87rem;color:#536252}
+#play .card-actions{margin-top:1rem}
+.stage{background:radial-gradient(ellipse at 30% 10%,#f2eed5,transparent 60%),linear-gradient(140deg,#e3edcc,#789a7d)}
+.cat-cover .unavailable-cover{background:linear-gradient(140deg,#ecf1df,#e4cca0)}
+.liang-cover .unavailable-cover{background:linear-gradient(135deg,#283548,#111d39 78%)}
+@media(min-width:1024px){
+  .hero{background-image:linear-gradient(96deg,#14241cd4,#1b352778 41%,#51391924 78%),linear-gradient(0deg,#142a1b95,transparent 60%),url(assets/sunset.webp)}
+  #play{background:linear-gradient(120deg,#fffdf4,#f3f5e9 69%,#fbefdb)}
+  .project-list article{background:linear-gradient(160deg,#fffdf8,#f2efe1)}
+}
+
+#play :is(.cat-cover,.liang-cover) img,.shop-card .cover img{object-fit:contain}
+.cat-cover{background:linear-gradient(120deg,#f6f0d7,#d4e7c5)}
+.liang-cover{background:linear-gradient(145deg,#294566,#18253d 78%)}
+.shop-card .cover{aspect-ratio:1.65}
+.photo-grid{display:flex;flex-wrap:wrap;gap:.45rem}
+.photo{display:block;border-radius:.55rem;overflow:hidden;background:#dddccf}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.photo-grid .photo{width:clamp(57px,9vw,100px)}
+.project-list .photo-grid{padding:.15rem 0}
+.project-list .photo img{aspect-ratio:1;background:#e9eadf}
+.first-site-photo .photo{background:#1a2520}
+.first-site-photo .photo img{aspect-ratio:16/9;object-fit:contain}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.85rem}
+.album{padding:.85rem;border:1px solid var(--line);border-radius:.8rem;background:linear-gradient(145deg,#fffdf4,#eef0e0 85%)}
+.album h3{font-size:1.1rem;margin-bottom:.65rem}
+#photo-viewer{width:fit-content;max-width:calc(100% - 2rem);background:#172920;color:#fffaf0}
+#photo-viewer form{display:flex;justify-content:end;padding:.5rem}
+#photo-viewer img{width:min(75vw,600px);max-height:73dvh;object-fit:contain}
+@media(min-width:1024px){.project-list .first-site-photo{grid-row:1;padding:0}}

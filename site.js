@@ -59,13 +59,11 @@ const sprite = (name) => 'assets/sprites/' + name + '.webp';
 const modes = {
   cat: {
     name: '橘猫和小灰鼠',
-    description: '移动或点击试试猫鼠接力，也可以用方向键移动。以下是网页体验。',
     idle: 'cat-sit',
     moves: [['接力', 'swap'], ['跳舞', 'dance'], ['打盹', 'sleep']]
   },
   liang: {
     name: '梁祖',
-    description: '移动角色，点击空地出拳。也可以用方向键移动，或选下面的招式。以下是网页体验。',
     idle: 'liang-Idle',
     moves: [['出拳', 'punch'], ['飞踢', 'kick'], ['变身', 'transform'], ['盖章', 'stamp']]
   }
@@ -143,7 +141,6 @@ for (const trigger of document.querySelectorAll('[data-play]')) {
     partner.hidden = true;
     seal.hidden = true;
     $('#play-title').textContent = game.name;
-    $('#play-description').textContent = game.description;
     $('#move-status').textContent = '';
     setActor(game.idle);
     $('#move-buttons').replaceChildren(...game.moves.map(([label, action]) => {
@@ -300,4 +297,16 @@ $('#admin-open').addEventListener('click', async () => {
   if (token === null) return;
   adminToken = token.trim();
   await renderMessages();
+});
+
+const photoViewer = $('#photo-viewer');
+document.querySelectorAll('a.photo').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const expanded = $('#enlarged-photo');
+    expanded.src = link.href;
+    expanded.alt = link.querySelector('img').alt;
+    photoViewer.showModal();
+  });
 });

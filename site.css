@@ -294,22 +294,40 @@ body{background:
 .scene-first-site,.scene-ps-color,.scene-badminton,.scene-fitness{min-height:clamp(220px,24vw,325px)}
 :is(.scene-first-site,.scene-badminton){border-right:1px solid #fff8e91e}
 .chapter-transition{
-  position:relative;height:clamp(90px,12vw,160px);overflow:hidden;
+  position:relative;height:clamp(114px,15vw,205px);overflow:hidden;isolation:isolate;
   background:linear-gradient(#253036,#233b36)
 }
 .chapter-transition:nth-of-type(2){background:linear-gradient(#443e37,#273f4a)}
 .chapter-transition:nth-of-type(3){background:linear-gradient(#3c3533,#303548)}
+.chapter-transition::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#14272338,transparent 23% 76%,#14272338)
+}
 .chapter-transition img{
-  width:100%;height:100%;object-fit:cover;
-  mask-image:linear-gradient(transparent,#000 26%,#000 70%,transparent);
-  opacity:.8
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover
+}
+.chapter-photo{filter:saturate(.83);object-position:center 42%}
+.chapter-transition .chapter-from{
+  width:69%;mask-image:linear-gradient(90deg,#000 56%,transparent 99%)
+}
+.chapter-transition .chapter-to{
+  left:auto;width:69%;object-position:center 52%;
+  mask-image:linear-gradient(90deg,transparent 1%,#000 45%)
+}
+.chapter-transition .chapter-light{
+  object-fit:fill;opacity:.46;pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)
 }
 @supports (animation-timeline: view()){
-  .chapter-transition img{animation:passage-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  @keyframes passage-drift{
-    from{transform:scale(1.16) translateY(-4%);opacity:.55}
-    50%{opacity:.9}
-    to{transform:scale(1.16) translateY(4%);opacity:.55}
+  .chapter-from,.chapter-to,.chapter-light{
+    animation:chapter-shift linear both;animation-timeline:view();animation-range:entry 0% exit 100%
+  }
+  .chapter-from{--chapter-travel:-12px}
+  .chapter-to{--chapter-travel:12px}
+  .chapter-light{--chapter-travel:28px}
+  @keyframes chapter-shift{
+    from{transform:translateX(calc(var(--chapter-travel) * -1)) scale(1.06)}
+    to{transform:translateX(var(--chapter-travel)) scale(1.06)}
   }
 }
 .scene-hackathon{--scene-base:#243f46;--scene-soft:#e2ebe9;--scene-shade:#142d32}
@@ -323,20 +341,25 @@ body{background:
 .scene-karting{--scene-base:#573a2b;--scene-soft:#f6eadb;--scene-shade:#38261c}
 .scene-cover{
   isolation:isolate;overflow:hidden;position:relative;display:grid;align-items:end;
-  min-height:clamp(170px,21vw,278px);background:var(--scene-base);color:#fffaf0
+  min-height:clamp(155px,18vw,245px);color:#fffaf0;
+  background:
+    radial-gradient(ellipse at var(--scene-light-x,78%) 12%,var(--scene-base),transparent 78%),
+    linear-gradient(155deg,var(--scene-base),var(--scene-shade) 74%)
 }
-.scene-wide .scene-cover{min-height:320px}
-.scene-fish .scene-cover{min-height:clamp(240px,28vw,415px)}
-.scene-karting{grid-template-columns:1.8fr 1fr}
-.scene-karting .scene-cover{min-height:clamp(255px,27vw,380px)}
-.scene-art,.scene-cover::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.scene-art{z-index:-2;object-fit:cover;transition:transform .65s cubic-bezier(.2,.65,.3,1)}
 .scene-cover::after{
-  content:"";z-index:-1;
-  background:linear-gradient(0deg,var(--scene-shade),transparent 76%),
-             linear-gradient(100deg,var(--scene-shade),transparent 82%)
+  content:"";position:absolute;inset:auto 0 0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,#ffebc471,transparent 78%)
 }
-.scene:hover .scene-art,.scene:focus-within .scene-art{transform:scale(1.045)}
+.scene-wide .scene-cover{min-height:290px}
+.scene-fish .scene-cover{min-height:clamp(210px,23vw,335px)}
+.scene-karting{grid-template-columns:1.4fr 1fr}
+.scene-karting .scene-cover{min-height:clamp(225px,23vw,335px)}
+.scene-tangyuan .scene-cover,.scene-ps-color .scene-cover,.scene-fitness .scene-cover{--scene-light-x:18%}
+.scene-hackathon .scene-cover{
+  background:
+    linear-gradient(0deg,var(--scene-shade),#142d3230 74%),
+    url(assets/gallery/hackathon-desk.webp) center 70% / cover
+}
 .scene-heading{padding:clamp(1rem,3vw,2.1rem);min-width:0}
 .scene-heading h4{margin:.3rem 0 0;font-size:clamp(1.55rem,3vw,2.65rem);line-height:1.12}
 .scene-heading time,.scene-detail{color:#fff4da;font-size:.85rem}
@@ -360,18 +383,20 @@ body{background:
   border:1px solid #7e889d;border-top:13px solid #8794ab;border-radius:.55rem
 }
 .scene-first-site .photo img{aspect-ratio:4/3;object-fit:contain;background:#131d22}
-.scene-fish .photo-grid,.scene-karting .photo-grid{width:min(100%,300px);margin-inline:auto}
+.scene-fish .photo-grid,.scene-karting .photo-grid{width:min(100%,310px);margin-inline:auto}
+.scene-fish .scene-media{background:radial-gradient(ellipse at 58% 58%,#64996a32,transparent 74%)}
 .scene-fish .photo{border:6px solid #b3c9b87a;border-radius:999px 999px .65rem .65rem}
 .scene-tangyuan .photo-grid{
   grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;
   padding:.65rem .25rem;border-block:1px dashed #f6e2d358
 }
 .scene-tangyuan .photo:nth-child(even){margin-top:.7rem}
-.scene-photography .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scene-photography .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));transform:rotate(-1deg)}
 .scene-photography .photo:first-child{grid-column:span 2;grid-row:span 2}
 .scene-photography .photo:last-child img{aspect-ratio:2/1}
 .scene-fitness .photo{max-width:168px;margin-inline:auto}
-.scene-karting .photo img{aspect-ratio:3/2}
+.scene-karting .photo img{aspect-ratio:4/3;object-fit:contain;background:#121d31}
+.scene-karting .photo{border:1px solid #ffbf7c6b;border-radius:.25rem}
 .cloud-play-status{color:#5b665a;font-size:.86rem}
 @media(max-width:850px){
   .scene-grid{grid-template-columns:1fr}
@@ -389,5 +414,5 @@ body{background:
   .scene-ps-color .photo,.scene-first-site .photo{max-width:235px;margin-inline:auto}
 }
 @media(prefers-reduced-motion:reduce){
-  .scene:hover .scene-art,.scene:focus-within .scene-art,.scene-media .photo:hover img{transform:none}
+  .scene-media .photo:hover img{transform:none}
 }
